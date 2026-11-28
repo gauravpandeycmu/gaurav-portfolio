@@ -8,7 +8,7 @@ function text(s,x,y,n=18,color=ink){c.font=`${n}px Arial`;c.fillStyle=color;c.fi
 function line(a,b,color,width=1,dash=[]){c.beginPath();c.setLineDash(dash);c.moveTo(...a);c.lineTo(...b);c.strokeStyle=color;c.lineWidth=width;c.stroke();c.setLineDash([]);}
 function ring(p,color,r=5){c.beginPath();c.arc(...p,r,0,Math.PI*2);c.strokeStyle=color;c.lineWidth=1.5;c.stroke();}
 function image(src){return new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=()=>reject(Error('Image unavailable'));im.src=src;});}
-Promise.all([fetch('media/match-animation.json').then(r=>{if(!r.ok)throw Error('Match evidence missing');return r.json();}),image('media/match-frame-0.jpg'),image('media/match-frame-1.jpg')]).then(([d,a,b])=>{data=d;images=[a,b];}).catch(e=>error=e.message);
+Promise.all([image('media/match-frame-0.jpg'),image('media/match-frame-1.jpg')]).then(([a,b])=>{data=matchAnimationEvidence;images=[a,b];}).catch(e=>error=e.message);
 function draw(){
 c.clearRect(0,0,1152,400);c.fillStyle='#faf8f4';c.fillRect(0,0,1152,400);
 if(!data){text(error||'Loading measured feature matches…',30,180,22);return;}

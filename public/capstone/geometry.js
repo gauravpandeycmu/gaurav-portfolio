@@ -1,7 +1,9 @@
 /* Teaching animation. Synthetic geometry and a real perspective projection.
    It is deliberately separate from project estimates and calibration evidence. */
-(() => {
-  const canvas=document.getElementById('geometry-canvas'),ctx=canvas.getContext('2d');
+document.querySelectorAll('[data-geometry="canvas"]').forEach(canvas => {
+  const slide=canvas.closest('.slide');
+  const control=name=>slide.querySelector(`[data-geometry="${name}"]`);
+  const ctx=canvas.getContext('2d');
   const W=1152,H=400, ink='#192d32',teal='#147d78',purple='#8263ac',pink='#b63c82';
   const C=[0,-110,35];
   const landmarks=[[-45,120,4],[-21,137,25],[8,145,5],[37,153,32],[61,170,8]];
@@ -59,27 +61,27 @@
     text(titles[phase],0,351,20,teal);text(explanations[phase],0,379,16,'#637276');
     if(t>=24)text(`Mean mismatch: ${(error/landmarks.length).toFixed(1)} illustration px`,682,379,16,t>=35?teal:pink);
   }
-  const play=document.getElementById('geometry-play'),seek=document.getElementById('geometry-seek');
+  const play=control('play'),seek=control('seek');
   play.onclick=()=>{playing=!playing;play.textContent=playing?'Pause animation':'Play animation';};
-  document.getElementById('geometry-replay').onclick=()=>{t=0;playing=true;play.textContent='Pause animation';};
+  control('replay').onclick=()=>{t=0;playing=true;play.textContent='Pause animation';};
   seek.oninput=()=>{t=Number(seek.value);playing=false;play.textContent='Play animation';draw();};
   let wasActive=false;
-  document.getElementById('geometry-export').onclick=()=>{
-    const button=document.getElementById('geometry-export');
+  control('export').onclick=()=>{
+    const button=control('export');
     if(!window.MediaRecorder||!canvas.captureStream){button.textContent='Export unavailable';return;}
     const output=document.createElement('canvas');output.width=1280;output.height=720;
     const c=output.getContext('2d'),chunks=[];
     const mime=['video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'].find(m=>MediaRecorder.isTypeSupported(m));
     if(!mime){button.textContent='Export unavailable';return;}
     const recorder=new MediaRecorder(output.captureStream(30),{mimeType:mime,videoBitsPerSecond:4500000});
-    button.disabled=true;play.disabled=true;seek.disabled=true;document.getElementById('geometry-replay').disabled=true;
+    button.disabled=true;play.disabled=true;seek.disabled=true;control('replay').disabled=true;
     recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data);};
-    recorder.onstop=()=>{const blob=new Blob(chunks,{type:mime}),a=document.createElement('a'),url=URL.createObjectURL(blob);a.href=url;a.download='camera-geometry-explanation.webm';a.click();setTimeout(()=>URL.revokeObjectURL(url),10000);button.disabled=false;play.disabled=false;seek.disabled=false;document.getElementById('geometry-replay').disabled=false;button.textContent='Export video';};
+    recorder.onstop=()=>{const blob=new Blob(chunks,{type:mime}),a=document.createElement('a'),url=URL.createObjectURL(blob);a.href=url;a.download='camera-geometry-explanation.webm';a.click();setTimeout(()=>URL.revokeObjectURL(url),10000);button.disabled=false;play.disabled=false;seek.disabled=false;control('replay').disabled=false;button.textContent='Export video';};
     t=0;playing=true;draw();recorder.start();
     function compose(){c.fillStyle='#faf8f4';c.fillRect(0,0,1280,720);c.fillStyle=ink;c.font='44px Arial';c.fillText('How 3D points reveal camera angles',64,130);c.drawImage(canvas,64,198);c.font='17px Arial';c.fillStyle='#637276';c.fillText('Illustrative geometry. Camera position is fixed. Image correspondences constrain orientation and field of view.',64,655);button.textContent=`Recording ${Math.floor(t)} / 40 s`;if(t<40)requestAnimationFrame(compose);else recorder.stop();}
     compose();
   };
-  function tick(now){const active=canvas.closest('.slide').classList.contains('active');if(active&&!wasActive){t=0;playing=true;play.textContent='Pause animation';}if(active&&playing){t=Math.min(40,t+(now-last)/1000);if(t===40){if(document.getElementById('geometry-export').disabled){playing=false;}else{t=0;}}}last=now;wasActive=active;if(active){draw();seek.value=t;document.getElementById('geometry-time').textContent=`${Math.floor(t)} / 40 s`;}requestAnimationFrame(tick);}
+  function tick(now){const active=canvas.closest('.slide').classList.contains('active');if(active&&!wasActive){t=0;playing=true;play.textContent='Pause animation';}if(active&&playing){t=Math.min(40,t+(now-last)/1000);if(t===40){if(control('export').disabled){playing=false;}else{t=0;}}}last=now;wasActive=active;if(active){draw();seek.value=t;control('time').textContent=`${Math.floor(t)} / 40 s`;}requestAnimationFrame(tick);}
   requestAnimationFrame(tick);
 
-})();
+});

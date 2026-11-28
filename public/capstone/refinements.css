@@ -61,7 +61,7 @@ body.presenting:after{content:'F or Esc to exit presentation mode';position:fixe
 .slide[data-title="How smoothing works"] .pair-label{left:64px;width:1152px}
 .slide[data-title="How smoothing works"] .smoothing-explanation{top:584px;font-size:18px;gap:40px}
 .slide[data-title="How smoothing works"] .fineprint{bottom:59px;font-size:13px}
-#geometry-canvas{position:absolute;left:64px;top:198px;width:1152px;height:400px}
+[data-geometry="canvas"]{position:absolute;left:64px;top:198px;width:1152px;height:400px}
 .animation-controls{position:absolute;left:64px;right:64px;top:606px;display:flex;align-items:center;gap:22px}
 .animation-controls button{border:1px solid var(--line);background:#e3eeea;padding:8px 15px;border-radius:7px;color:var(--teal);font-size:16px}
 .animation-controls input{flex:1;accent-color:var(--teal)}.animation-controls span{font-size:15px;color:var(--muted)}

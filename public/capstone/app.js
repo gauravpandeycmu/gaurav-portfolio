@@ -1,12 +1,6 @@
-// Keep the input section ordered: divider, KML, survey tour, digital twin.
-const kmlSlide=document.querySelector('.slide[data-title="KML survey"]');
-document.querySelector('#deck').insertBefore(kmlSlide,document.querySelector('.slide[data-title="Survey fly-through"]'));
 const slides=[...document.querySelectorAll('.slide')];
-document.querySelectorAll('video').forEach(v=>{v.loop=true;});
-const pipeline=document.getElementById('pipeline');
-const stageNodes=[...document.querySelectorAll('.flow-node')];
+document.querySelectorAll('video:not([data-manual-play])').forEach(v=>{v.loop=true;});
 let active=0;
-let telemetry=null;
 let hasShown=false,transitionSerial=0;
 const navigationAnimations=new Set();
 const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -43,9 +37,6 @@ function show(i){
       const a=el.animate([{opacity:0,transform:'translate3d(0,10px,0)'},{opacity:1,transform:'translate3d(0,0,0)'}],{duration:600,delay:Math.min(n*35,105),easing,fill:'both'});navigationAnimations.add(a);a.finished.then(()=>{a.cancel();navigationAnimations.delete(a);}).catch(()=>{});
     });
   }
-  const flow=slides[i].dataset.flow;
-  pipeline.classList.toggle('visible',Boolean(flow));pipeline.classList.toggle('compact',Boolean(flow)&&flow!=='overview');
-  stageNodes.forEach(n=>{n.classList.toggle('selected',flow===n.dataset.stage);n.classList.toggle('dim',Boolean(flow)&&flow!=='overview'&&flow!==n.dataset.stage);});
   document.getElementById('page-count').textContent=`${String(i+1).padStart(2,'0')} / ${slides.length}`;
   document.getElementById('progress-fill').style.width=`${(i+1)/slides.length*100}%`;
   document.getElementById('previous').disabled=i===0;document.getElementById('next').disabled=i===slides.length-1;
@@ -54,6 +45,7 @@ function show(i){
   scale();
   slides[i].querySelectorAll('video').forEach(v=>{
     if(!v.getAttribute('src'))v.src=`media/${v.dataset.media}.mp4`;
+    if(v.hasAttribute('data-manual-play'))return;
     v.currentTime=0;v.play().catch(()=>{});
   });
   slides[i].querySelectorAll('[data-tour]').forEach(f=>{
@@ -63,7 +55,6 @@ function show(i){
 }
 document.getElementById('previous').onclick=()=>show(active-1);
 document.getElementById('next').onclick=()=>show(active+1);
-stageNodes.forEach(n=>n.onclick=()=>show(slides.findIndex(s=>s.dataset.flow===n.dataset.stage)));
 async function fullscreen(){
  if(document.body.classList.contains('presenting')||document.fullscreenElement){
    document.body.classList.remove('presenting');
@@ -89,20 +80,6 @@ document.addEventListener('keydown',e=>{
   if(e.key.toLowerCase()==='f')fullscreen();
   if(e.key==='Escape'){document.body.classList.remove('presenting');scale();}
 });
-const comparison=document.getElementById('comparison');
-function updateTelemetry(){
- if(!telemetry)return;
- const i=Math.min(telemetry.frames.length-1,Math.max(0,Math.floor(comparison.currentTime*25)));
- const r=telemetry.frames[i];
- for(const [id,key] of [['yaw','pan_deg'],['pitch','tilt_deg'],['roll','roll_deg'],['fov','horizontal_fov_deg']])document.getElementById(id).textContent=r.available&&Number.isFinite(r[key])?r[key].toFixed(1)+'°':'Unavailable';
- document.getElementById('source-time').textContent=r.nominal_s.toFixed(1)+' s';
-}
-comparison.addEventListener('timeupdate',updateTelemetry);comparison.addEventListener('seeked',updateTelemetry);
-fetch('media/telemetry.json').then(r=>r.json()).then(j=>{telemetry=j;updateTelemetry();}).catch(()=>{});
-const modal=document.getElementById('site-modal');
-document.getElementById('show-site')?.addEventListener('click',()=>{comparison.pause();const f=document.getElementById('site-frame');if(!f.src)f.src='review/index.html';modal.showModal();});
-document.getElementById('close-site').onclick=()=>modal.close();
-modal.addEventListener('close',()=>{const f=document.getElementById('site-frame');try{f.contentDocument.querySelectorAll('video').forEach(v=>v.pause());}catch{}});
 const contents=document.getElementById('contents-modal');
 document.getElementById('contents').onclick=()=>{
  const list=document.getElementById('contents-list');list.replaceChildren();
