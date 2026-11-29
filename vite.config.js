@@ -1,9 +1,36 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
+// Serve the static capstone presentation (public/capstone/index.html) at /capstone
+// instead of letting the SPA fallback return the portfolio homepage.
+function capstoneIndex() {
+  const middleware = (req, res, next) => {
+    const [path, query = ''] = req.url.split('?')
+    if (path === '/capstone') {
+      res.statusCode = 301
+      res.setHeader('Location', '/capstone/' + (query ? `?${query}` : ''))
+      res.end()
+      return
+    }
+    if (path === '/capstone/') {
+      req.url = '/capstone/index.html' + (query ? `?${query}` : '')
+    }
+    next()
+  }
+  return {
+    name: 'capstone-index',
+    configureServer(server) {
+      server.middlewares.use(middleware)
+    },
+    configurePreviewServer(server) {
+      server.middlewares.use(middleware)
+    },
+  }
+}
+
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react()],
+  plugins: [capstoneIndex(), react()],
   build: {
     // Enable code splitting and chunk optimization
     rollupOptions: {

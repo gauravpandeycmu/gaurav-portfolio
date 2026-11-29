@@ -149,3 +149,26 @@
 .water-readout dd{font-size:24px;font-variant-numeric:tabular-nums;margin:4px 0 0}
 #water-jump{justify-self:start;display:flex;align-items:center;gap:12px;color:var(--teal);background:#fff8;border:1px solid var(--line);border-radius:8px;padding:9px 13px;font-size:17px;cursor:pointer}
 #water-jump:hover{background:var(--pale)}
+/* Slide 9 (Lucas–Kanade): keep the citation as a clean footnote clear of the nav bar */
+.lk-content figure{max-width:860px}
+.lk-steps{margin:16px 0 0}
+.lk-content .apa-reference{margin-top:14px;padding:10px 0 0;text-indent:0;border-top:1px solid var(--line);font-size:14px;line-height:1.4}
+/* Slide 8 (BroadTrack): full-width citation footnote clear of the nav bar */
+.broadtrack-application{grid-template-columns:600px 1fr}
+.broadtrack-application .apa-reference{grid-column:1/-1;margin:0;padding:10px 0 0;text-indent:0;border-top:1px solid var(--line);font-size:14px;line-height:1.4}
+/* Slide 10 (Hough): full-width citation footnote clear of the nav bar */
+.hough-content{grid-template-columns:700px 1fr}
+.hough-content canvas{width:700px;height:393.75px}
+.hough-content .apa-reference{grid-column:1/-1;margin:0;padding:10px 0 0;text-indent:0;border-top:1px solid var(--line);font-size:14px;line-height:1.4}
+/* Slide 22 (benchmark): grey out earlier trackers, highlight the latest optimized tracker in green */
+.speed-chart div{color:var(--muted)}
+.speed-chart div b{font-weight:500}
+.speed-chart i::after{background:#b7c2bf}
+.speed-chart .speed-latest{color:var(--ink);font-weight:700}
+.speed-chart .speed-latest b{color:#1f8a4c;font-weight:700}
+.speed-chart div.speed-latest i::after{background:#1f8a4c}
+.latest-tag{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;background:#e3f3e8;color:#1f8a4c;font-size:13px;font-style:normal;font-weight:700;letter-spacing:1px;text-transform:uppercase;vertical-align:3px}
+.speed-chart div{grid-template-columns:300px 1fr 110px}
+.speed-chart span{white-space:nowrap}
+/* Slide 20 divider: give the hyphen room against the tight title tracking */
+.title-hyphen{margin:0 .07em 0 .05em}
