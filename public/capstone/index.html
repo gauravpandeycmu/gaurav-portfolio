@@ -6,7 +6,7 @@
   <title>Camera 1 · Capstone final</title>
   <link rel="stylesheet" href="style.css?v=notes-exclusions-7">
   <link rel="stylesheet" href="refinements.css?v=opening">
-  <link rel="stylesheet" href="final.css?v=offline-recovery-2">
+  <link rel="stylesheet" href="final.css?v=divider-hyphen-1">
 </head>
 <body>
   <main id="viewport" aria-label="Final presentation">
@@ -36,7 +36,7 @@
       </section>
 
 <section class="slide" data-title="Why camera state matters" aria-label="Broadcast augmented reality use case">
-        <div class="eyebrow">THE PROBLEM / CAMERA TRACKING</div><h2>Track the camera without dedicated hardware</h2>
+        <div class="eyebrow">THE PROBLEM | CAMERA TRACKING</div><h2>Track the camera without dedicated hardware</h2>
         <div class="stage-media broadcast"><video data-media="broadcast-ar" poster="media/broadcast-ar.jpg" controls muted playsinline preload="metadata"></video></div>
         <div class="stage-copy"><h3>Broadcast AR in action</h3><p>Graphics stay anchored to the scene as the camera pans and zooms.</p><div class="copy-rule"></div><p class="secondary">Our test uses one fixed rooftop camera.</p></div>
       </section>
@@ -48,7 +48,7 @@
       </section>
 
 <section class="slide final-slide" data-title="Midterm camera demo" aria-label="Midterm camera demo with estimated values">
-  <div class="eyebrow">MIDTERM RECAP</div><h2>We tracked the castle for 30 seconds.</h2>
+  <div class="eyebrow">MIDTERM RECAP</div><h2>We tracked the castle for 30 seconds</h2>
   <div class="final-content midterm-camera-demo">
     <div class="midterm-compare-labels"><span>Fixed camera estimate</span><span>Estimate updated each frame</span></div>
     <video id="midterm-camera-video" data-media="midterm-camera-demo" poster="media/midterm-camera-demo.jpg" controls muted playsinline preload="none" aria-label="Midterm comparison of fixed and updated castle landmark projections"></video>
@@ -77,23 +77,23 @@
 </section>
 
 <section class="slide final-slide" data-title="BroadTrack" aria-label="BroadTrack and the Dubrovnik approach">
-  <div class="eyebrow">LITERATURE REVIEW / BROADTRACK</div><h2>How we applied the same tracking ideas</h2>
+  <div class="eyebrow">LITERATURE REVIEW | BROADTRACK</div><h2>How we applied the same tracking ideas</h2>
   <div class="final-content broadtrack-application">
     <figure>
       <img src="media/broadtrack-lokrum.jpg" alt="Camera 1 footage at 11:43, with the edge of Lokrum and a distant island visible">
       <figcaption>Camera 1 · Lokrum recovery at 11:43</figcaption>
-      <p class="apa-reference">Magera, F., Hoyoux, T., Barnich, O., &amp; Van Droogenbroeck, M. (2024). <a href="https://doi.org/10.48550/arXiv.2412.01721"><em>BroadTrack: Broadcast camera tracking for soccer</em></a> [Preprint]. arXiv.</p>
     </figure>
     <div class="broadtrack-steps animate-flow">
       <article><h3>Constrain the camera</h3><p>BroadTrack models a fixed tripod pivot. We use Camera 1’s surveyed rooftop position and solve for pan, tilt and zoom.</p></article>
       <article><h3>Match and follow venue features</h3><p>We match castle and island features to checked reference views, then follow them with optical flow.</p></article>
       <article><h3>Recover when the view changes</h3><p>At 11:43, a sliver of Lokrum and a distant skyline gave us enough evidence to recover the pose.</p></article>
     </div>
+    <p class="apa-reference">Magera, F., Hoyoux, T., Barnich, O., &amp; Van Droogenbroeck, M. (2024). <a href="https://doi.org/10.48550/arXiv.2412.01721"><em>BroadTrack: Broadcast camera tracking for soccer</em></a> [Preprint]. arXiv.</p>
   </div>
 </section>
 
 <section class="slide final-slide" data-title="Lucas–Kanade" aria-label="How Lucas–Kanade is used in Camera 1">
-  <div class="eyebrow">LITERATURE REVIEW / LUCAS–KANADE</div><h2>Follow the same points as the camera pans.</h2>
+  <div class="eyebrow">LITERATURE REVIEW | LUCAS–KANADE</div><h2>Follow the same points as the camera pans</h2>
   <div class="final-content lk-content">
     <figure>
       <figcaption><span>16:41.00 · Starting points</span><span>16:41.04 · Matched points</span></figcaption>
@@ -109,11 +109,12 @@
 </section>
 
 <section class="slide final-slide" data-title="Hough horizon detection" aria-label="Animated Hough horizon detection">
-  <div class="eyebrow">LITERATURE REVIEW / HOUGH TRANSFORM</div><h2>Find the horizon</h2>
-  <div class="final-content visual-grid">
+  <div class="eyebrow">LITERATURE REVIEW | HOUGH TRANSFORM</div><h2>Find the horizon</h2>
+  <div class="final-content visual-grid hough-content">
     <canvas id="hough-view" width="960" height="540" aria-label="Actual race frame, edge mask, Hough candidates, and accepted horizon samples"></canvas>
     <div><div class="step-buttons" data-controls="hough"><button data-step="0">1. Edge map</button><button data-step="1">2. Line votes</button><button data-step="2">3. Sea–sky check</button></div>
-    <p id="hough-caption">Keep bright-to-dark edges.</p><p class="muted">Constrains tilt. Buoy geometry helps resolve zoom and pan.</p><p class="apa-reference">Duda, R. O., &amp; Hart, P. E. (1972). <a href="https://doi.org/10.1145/361237.361242">Use of the Hough transformation to detect lines and curves in pictures</a>. <em>Communications of the ACM, 15</em>(1), 11–15.</p></div>
+    <p id="hough-caption">Keep bright-to-dark edges.</p><p class="muted">Constrains tilt. Buoy geometry helps resolve zoom and pan.</p></div>
+    <p class="apa-reference">Duda, R. O., &amp; Hart, P. E. (1972). <a href="https://doi.org/10.1145/361237.361242">Use of the Hough transformation to detect lines and curves in pictures</a>. <em>Communications of the ACM, 15</em>(1), 11–15.</p>
   </div>
 </section>
 
@@ -129,12 +130,12 @@
 </section>
 
 <section class="slide final-slide chapter-slide" data-title="After midterm" aria-label="After midterm">
-  <div class="eyebrow">AFTER MIDTERM</div><h2>Follow the camera<br>past the castle.</h2>
+  <div class="eyebrow">AFTER MIDTERM</div><h2>Follow the camera<br>past the castle</h2>
   <div class="chapter-labels"><span>Castle</span><span>Island</span><span>Handoff</span><span>Open water</span></div>
 </section>
 
 <section class="slide final-slide" data-title="Castle only" aria-label="Castle-only tracking">
-  <div class="eyebrow">CASTLE ONLY / 03:17–03:25</div><h2>The fort anchors the camera estimate.</h2>
+  <div class="eyebrow">CASTLE ONLY | 03:17–03:25</div><h2>The fort anchors the camera estimate</h2>
   <div class="final-content region-grid">
     <video data-media="region-castle" poster="media/region-castle.jpg" aria-label="Tracked fort landmarks and camera projections" controls muted playsinline preload="none"></video>
     <div class="region-copy">
@@ -145,7 +146,7 @@
 </section>
 
 <section class="slide final-slide" data-title="Island only" aria-label="Island-only tracking">
-  <div class="eyebrow">ISLAND ONLY / 11:40–11:55</div><h2>Lokrum takes over when the castle leaves.</h2>
+  <div class="eyebrow">ISLAND ONLY | 11:40–11:55</div><h2>Lokrum takes over when the castle leaves</h2>
   <div class="final-content region-grid">
     <video data-media="region-island" poster="media/region-island.jpg" aria-label="Lokrum headland and distant skyline in the race footage" controls muted playsinline preload="none"></video>
     <div class="region-evidence" aria-label="Tracked features from the frame at 11:46">
@@ -162,7 +163,7 @@
 </section>
 
 <section class="slide final-slide" data-title="Island-to-water handoff" aria-label="Island-to-water estimate handoff">
-  <div class="eyebrow">ISLAND → WATER / 16:41–16:48</div><h2>Learn where the buoys are while land is visible.</h2>
+  <div class="eyebrow">ISLAND → WATER | 16:41–16:48</div><h2>Learn where the buoys are while land is visible</h2>
   <div class="final-content region-grid">
     <video data-media="region-handoff" poster="media/region-handoff.jpg" aria-label="The camera pans from Lokrum toward open water with course marks in view" controls muted playsinline preload="none"></video>
     <div class="region-evidence" aria-label="Tracked points before and after the handoff">
@@ -179,7 +180,7 @@
 </section>
 
 <section class="slide final-slide" data-title="Water only" aria-label="Open-water camera tracking">
-  <div class="eyebrow">WATER ONLY / 19:15–19:21</div><h2>Horizon and buoys resolve camera motion.</h2>
+  <div class="eyebrow">WATER ONLY | 19:15–19:21</div><h2>Horizon and buoys resolve camera motion</h2>
   <div class="final-content region-grid">
     <div class="water-overlay">
       <video id="water-clip" data-media="region-water" poster="media/region-water.jpg" aria-label="Race footage with the detected horizon and matched buoy points" controls muted playsinline preload="none"></video>
@@ -206,7 +207,7 @@
 <section class="slide section-divider" data-title="Results" aria-label="Results"><h2>Results</h2></section>
 
 <section class="slide final-slide" data-title="Race replay results" aria-label="Race replay confidence and coverage">
-  <div class="eyebrow">SHOWN REPLAY / 11:07.44–20:00</div><h2>97.9% of frames had a pose.</h2>
+  <div class="eyebrow">SHOWN REPLAY | 11:07.44–20:00</div><h2>97.9% of frames had a pose</h2>
   <div class="final-content coverage">
     <div class="coverage-bar" role="img" aria-label="12548 visually measured, 482 short predictions, and 284 unavailable"><span></span><span></span><span></span></div>
     <div class="coverage-labels"><article><b>12,548</b><p>Visual estimates</p></article><article><b>482</b><p>Short predictions</p></article><article><b>284</b><p>Unavailable</p></article></div>
@@ -215,7 +216,7 @@
 </section>
 
 <section class="slide final-slide" data-title="Full race replay" aria-label="Full analyzed race replay">
-  <div class="eyebrow">RESULTS / CAMERA 1</div><h2>Replay the race from the first estimate.</h2>
+  <div class="eyebrow">RESULTS | CAMERA 1</div><h2>Replay the race from the first estimate</h2>
   <div class="final-content replay-content">
     <video id="race-replay-video" data-media="results-race-recovered" src="media/results-race-recovered.mp4?v=334" data-manual-play poster="media/results-race-replay-first-estimate.jpg" aria-label="Side-by-side replay comparing race footage with the estimated camera view in the digital twin" controls playsinline preload="none"></video>
     <div class="midterm-camera-readout" aria-label="Camera 1 estimates for the current race frame">
@@ -229,10 +230,10 @@
   </div>
 </section>
 
-<section class="slide section-divider" data-title="Pre-calibration" aria-label="Pre-calibration"><h2>Pre-calibration</h2></section>
+<section class="slide section-divider" data-title="Pre-calibration" aria-label="Pre-calibration"><h2>Pre<span class="title-hyphen">-</span>calibration</h2></section>
 
 <section class="slide final-slide" data-title="Pre-race calibration" aria-label="Pre-race reference preparation">
-  <div class="eyebrow">PRE-RACE SETUP</div><h2>Build the reference bank before the race.</h2>
+  <div class="eyebrow">PRE-RACE SETUP</div><h2>Build the reference bank before the race</h2>
   <div class="final-content region-grid">
     <video data-media="setup-calibration" poster="media/setup-calibration.jpg" aria-label="Three pre-race camera sweeps pause to show saved reference points on Lokrum and the castle" controls muted playsinline preload="none"></video>
     <div class="setup-demo">
@@ -247,12 +248,12 @@
 </section>
 
 <section class="slide final-slide" data-title="Runtime" aria-label="Playback processing benchmarks">
-  <div class="eyebrow">PROCESSING BENCHMARK</div><h2>The calibrated tracker processes 59.7 fps.</h2>
+  <div class="eyebrow">PROCESSING BENCHMARK</div><h2>The calibrated tracker processes 59.7 fps</h2>
   <div class="final-content">
     <div class="speed-chart">
       <div><span>Older tracker</span><i style="--bar:23.2%"></i><b>13.9 fps</b></div>
       <div><span>Pre-calibrated tracker</span><i style="--bar:42.1%"></i><b>25.3 fps</b></div>
-      <div><span>Optimized tracker</span><i style="--bar:99.5%"></i><b>59.7 fps</b></div>
+      <div class="speed-latest"><span>Optimized tracker <em class="latest-tag">Latest</em></span><i style="--bar:99.5%"></i><b>59.7 fps</b></div>
     </div>
     <p class="final-takeaway">Nine minutes of race footage processed in 3 min 46 s. All 10,459 fresh detections matched a repeat of the serial run.</p>
     <p class="method-note">13,500 frames · Local video decode through camera estimate · Live ingest and network delay excluded</p>
@@ -262,7 +263,7 @@
 <section class="slide section-divider" data-title="Experiments" aria-label="Experiments"><h2>Experiments</h2></section>
 
 <section class="slide final-slide" data-title="Boat-only GPS experiment" aria-label="Boat-only GPS proof of concept">
-  <div class="eyebrow">EXPERIMENT / 12:04–12:14</div><h2>Can the boats replace land references?</h2>
+  <div class="eyebrow">EXPERIMENT | 12:04–12:14</div><h2>Can the boats replace land references?</h2>
   <div class="final-content final-demo">
     <video data-media="boats-replay" poster="media/boats-replay.jpg" controls muted playsinline preload="none"></video>
     <p>223 of 250 frames had a candidate. Manual tracks helped. GPS timing and boat identity still need verification.</p>
@@ -270,7 +271,7 @@
 </section>
 
 <section class="slide final-slide" data-title="GPS timing" aria-label="Bursts in recorded boat GPS positions">
-  <div class="eyebrow">DUBROVNIK TELEMETRY / NEAR 17:55</div><h2>GPS updates came in bursts.</h2>
+  <div class="eyebrow">DUBROVNIK TELEMETRY | NEAR 17:55</div><h2>GPS updates came in bursts</h2>
   <div class="final-content gps-grid">
     <figure class="gps-figure">
       <figcaption>Logged GPS position changes</figcaption>
@@ -310,7 +311,7 @@
 <section class="slide section-divider" data-title="Next steps" aria-label="Next steps"><h2>Next steps</h2></section>
 
 <section class="slide final-slide" data-title="Miami, gap recovery, and speed" aria-label="Miami, gap recovery, and speed">
-  <div class="eyebrow">NEXT STEPS</div><h2>Test Miami. Improve gap recovery and speed.</h2>
+  <div class="eyebrow">NEXT STEPS</div><h2>Test Miami, improve gap recovery and speed</h2>
   <div class="final-content paper-grid next-grid animate-flow">
     <article><h3>Miami race</h3><p>Run the approach on new race footage and check camera accuracy and coverage.</p></article>
     <article><h3>5-second buffer</h3><p>Test whether frames on both sides of a GPS gap recover more poses than forward prediction alone.</p></article>
@@ -320,7 +321,7 @@
 
 <section class="slide thanks-slide" data-title="Thank you / Discussion" aria-label="Thank you and discussion">
         <div class="closing-sea" aria-hidden="true"><canvas id="closing-water" width="1280" height="720"></canvas></div>
-        <div class="thanks-copy"><h1>Thank you.</h1><p>Discussion</p><div class="thanks-rule"></div></div>
+        <div class="thanks-copy"><h1>Thank you</h1><p>Discussion</p><div class="thanks-rule"></div></div>
       </section>
 <section class="slide" data-title="Appendix · Hardware to software animation" aria-label="Hardware tracking and software replacement animation">
         <div class="eyebrow">THE PROBLEM</div><h2>From hardware readings to video estimates</h2>
@@ -329,13 +330,13 @@
       </section>
 
 <section class="slide" data-title="Appendix · How camera estimation works" aria-label="Camera projection and validation explanation">
-        <div class="eyebrow">03 / SOLVE</div><h2>How 3D points reveal camera angles</h2>
+        <div class="eyebrow">03 | SOLVE</div><h2>How 3D points reveal camera angles</h2>
         <canvas data-geometry="canvas" width="1152" height="400" aria-label="Animated 3D camera projection with pan tilt zoom and point matching"></canvas>
         <div class="animation-controls"><button data-geometry="play">Pause animation</button><button data-geometry="replay">Replay</button><a href="media/camera-geometry.mp4" target="_blank">Play MP4 ↗</a><button data-geometry="export">Export video</button><input data-geometry="seek" type="range" min="0" max="40" step="0.1" value="0" aria-label="Animation time"><span data-geometry="time">0 / 40 s</span></div>
       </section>
 
 <section class="slide" data-title="Appendix · How OpenCV tracks" aria-label="OpenCV feature matching explanation">
-        <div class="eyebrow">01 / TRACK / INSIDE THE METHOD</div><h2>OpenCV follows texture on the land</h2>
+        <div class="eyebrow">01 | TRACK | INSIDE THE METHOD</div><h2>OpenCV follows texture on the land</h2>
         <canvas id="matches-canvas" width="1152" height="400" aria-label="Animated real SIFT feature matches, magnified image patches, RANSAC check and predicted BXR point transfer"></canvas>
         <div class="hardware-controls"><button id="matches-play">Pause animation</button><button id="matches-replay">Replay</button><input id="matches-seek" type="range" min="0" max="24" step="0.1" value="0" aria-label="Feature matching animation time"><span id="matches-time">0 / 24 s</span></div>
       </section>
