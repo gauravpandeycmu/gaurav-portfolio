@@ -1,4 +1,6 @@
 const notes = {
+  'Experiment summary': 'On the selected 100-second clip, short gaps in seeded buoy tracks fell from 142 to 28. This counts gaps in individual tracks, so it measures a different outcome from camera-pose coverage. The calibration pilot improved its venue discrepancy, but the existing reference still had the lowest reported discrepancy.',
+  'Executive summary': 'The Dubrovnik replay figure covers 13,314 frames starting with the first estimate. Speed was measured from local video decoding through camera estimation on the nine-minute benchmark. The photo illustrates the type of fixed landmark Miami offers. On the Miami footage, check how often buildings are visible, how long tracking gaps last, and whether the estimated angles agree with independent camera measurements.',
   'The problem': 'Recover the view of the fixed rooftop camera from the race footage, so the virtual camera can follow it for broadcast AR.',
   'Why camera state matters': 'The broadcast excerpt is an example of AR usage. The project estimates camera state and did not generate these broadcast graphics.',
   'Appendix · Hardware to software animation': 'A conventional setup maps head and lens readings into the venue coordinate system. This is a teaching animation of the intended software replacement.',
