@@ -114,7 +114,7 @@
 .replay-content video{display:block;width:100%;aspect-ratio:1284/398;border-radius:12px}
 .replay-content .midterm-camera-readout{grid-template-columns:270px 1fr}
 .replay-content .midterm-camera-readout dl{grid-template-columns:repeat(3,1fr)}
-.gps-grid{display:grid;grid-template-columns:790px 1fr;gap:38px;align-items:center;top:192px}
+.gps-grid{position:static;display:grid;grid-template-columns:790px 1fr;gap:38px;align-items:center;margin-top:24px}
 .gps-figure{margin:0;padding:24px 22px 18px;border-radius:14px;background:#172e35;color:#eaf5f4}
 .gps-figure figcaption{margin:0 0 8px 15px;font-size:22px;font-weight:600}
 .gps-figure svg{display:block;width:100%;overflow:visible}
