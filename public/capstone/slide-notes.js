@@ -1,5 +1,6 @@
 const notes = {
-  'Experiment summary': 'On the selected 100-second clip, short gaps in seeded buoy tracks fell from 142 to 28. This counts gaps in individual tracks, so it measures a different outcome from camera-pose coverage. The calibration pilot improved its venue discrepancy, but the existing reference still had the lowest reported discrepancy.',
+  'Buoy improvements': 'In a selected 100-second clip, the number of gaps lasting one to 25 frames fell from 142 to 28. This measures continuity in individual buoy tracks.',
+  'Calibration experiments': 'On the Dubrovnik alignment check, the small pilot reduced the median discrepancy from 27.05 to 15.03 pixels. The existing reference scored 14.31 pixels. These checks use provisional references.',
   'Executive summary': 'The Dubrovnik replay figure covers 13,314 frames starting with the first estimate. Speed was measured from local video decoding through camera estimation on the nine-minute benchmark.',
   'Software-based camera tracking': 'Recover the view of the fixed rooftop camera from the race footage, so the virtual camera can follow it for broadcast AR.',
   'Why camera state matters': 'The broadcast excerpt is an example of AR usage. The project estimates camera state and did not generate these broadcast graphics.',

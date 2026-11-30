@@ -6,7 +6,7 @@
   <title>Camera 1 · Capstone final</title>
   <link rel="stylesheet" href="style.css?v=notes-exclusions-7">
   <link rel="stylesheet" href="refinements.css?v=opening">
-  <link rel="stylesheet" href="final.css?v=agenda-summary">
+  <link rel="stylesheet" href="final.css?v=experiments-split">
 <style>
 #offline-tip{position:fixed;z-index:30;top:12px;left:50%;transform:translateX(-50%);display:flex;align-items:stretch;background:#124e50;color:white;border:2px solid white;border-radius:12px;box-shadow:0 3px 16px #152d353d;font:600 15px Arial,sans-serif;overflow:hidden}
 #offline-tip button{background:transparent;color:inherit;border:0;padding:7px 14px;cursor:pointer}#offline-tip button:focus-visible{outline:2px solid white;outline-offset:-4px}
@@ -305,34 +305,58 @@
 
 <section class="slide section-divider" data-title="Experiments" aria-label="Experiments"><h2>Experiments</h2></section>
 
-<section class="slide experiment-slide" data-title="Experiment summary" aria-label="Summary of five experiment families">
-  <div class="exhibit-caption"><span>Figure 20. Short gaps in buoy tracks</span></div>
-        <div class="eyebrow">EXPERIMENTS | TRACKING AND CALIBRATION</div>
-        <h2>Fewer gaps in buoy tracks</h2>
-        <p class="subtitle">We also tested image-based calibration and a small training experiment.</p>
-        <div class="exp-content exp-compact-layout">
-          <div class="exp-compact-left">
-            <div class="exp-hero-number">80.3%</div>
-            <p class="exp-hero-caption">fewer short gaps in visually supported buoy tracks</p>
-            <div class="exp-compact-chart" role="img" aria-label="Short seeded-ID buoy gaps decreased from 142 to 28.">
-              <div class="exp-bar-row"><span>Before</span><div class="exp-bar-track"><span class="exp-bar-fill" style="--bar:100%"></span></div><strong>142</strong></div>
-              <div class="exp-bar-row after"><span>After</span><div class="exp-bar-track"><span class="exp-bar-fill" style="--bar:19.7183%"></span></div><strong>28</strong></div>
-            </div>
-            <p class="exp-compact-detail"><b>+1,126</b> point-frame observations<br>from the preceding additive recovery stage.</p>
-          </div>
-          <div class="exp-compact-right">
-            <article class="exp-compact-pilot">
-              <h3>AnyCalib + InFlux++ training data</h3>
-              <div class="exp-pilot-value">27.05 px to 15.03 px</div>
-              <p>Small pilot: 44.4% lower venue discrepancy.<br>Existing reference: 14.31 px. Larger training worsened venue alignment despite public-data gains.</p>
-            </article>
-            <table class="exp-methods"><caption>Table 5. Calibration methods on race footage</caption><tbody><tr><th scope="row">GeoCalib</th><td><strong>No material alignment gain.</strong><br>Pinhole inference: 526 ms median.</td></tr><tr><th scope="row">AnyCalib</th><td><strong>Pretrained alignment: 27–29 px.</strong><br>Existing reference: 14.31 px.</td></tr><tr><th scope="row">FlowMap</th><td><strong>Relative cameras and depth estimated.</strong><br>7–8 min optimization per two-second clip.</td></tr></tbody></table></div>
+<section class="slide experiment-detail" data-title="Buoy improvements" aria-label="Buoy tracking improvement">
+    <div class="exhibit-caption"><span>Figure 20. Buoy tracking comparison</span></div>
+    <div class="eyebrow">EXPERIMENTS / BUOY TRACKING</div>
+    <h2>Fewer interruptions in buoy tracks</h2>
+    <p class="subtitle">We added recovery and continuity checks.</p>
+    <div class="buoy-layout">
+      <div>
+        <div class="compare-headings"><span>Before</span><span>With continuity</span></div>
+        <figure class="movie" aria-label="Recorded comparison of the previous recovery stage and buoy continuity">
+          <video id="buoy-video" muted loop playsinline data-media="buoy-continuity" preload="none" poster="media/buoy-continuity.jpg" src="media/buoy-continuity.mp4" aria-label="Actual before and after buoy tracking example"></video>
+          <img class="print-only" src="media/buoy-continuity.jpg" alt="Recorded buoy tracking comparison">
+        </figure>
+        <div class="media-controls"><span>Recorded tracking comparison</span><button id="toggle-video" aria-label="Pause the buoy example">Pause example</button></div>
+      </div>
+      <div class="hero">
+        <div class="hero-number">80.3%</div>
+        <p class="hero-caption">fewer short<br>tracking gaps</p>
+        <div class="count-comparison" aria-label="Short gaps decreased from 142 to 28">
+          <div><strong>142</strong><span>Before</span></div>
+          <div><strong>28</strong><span>With continuity</span></div>
         </div>
-        <p class="exp-fineprint exp-compact-fineprint">Buoys: selected 100-second clip, gaps of 1–25 frames. 188 ms median for continuity plus decoding only.<br>Calibration checks use provisional references. Neither experiment establishes independent geographic camera accuracy.</p>
-      </section>
+      </div>
+    </div>
+  </section>
+
+<section class="slide experiment-detail" data-title="Calibration experiments" aria-label="GeoCalib AnyCalib FlowMap and InFlux adaptation">
+    <div class="exhibit-caption"><span>Figure 21. Calibration pilot</span></div>
+    <div class="eyebrow">EXPERIMENTS / CAMERA CALIBRATION</div>
+    <h2>Testing image-based calibration</h2>
+    <p class="subtitle">Three existing methods, plus an AnyCalib training pilot.</p>
+    <div class="calibration-layout">
+      <div>
+        <h3 class="pilot-label">AnyCalib + InFlux++ data</h3>
+        <div class="pilot-hero"><strong>44.4%</strong><span>less error in<br>the small pilot</span></div>
+        <div class="chart" role="img" aria-label="Median venue-check discrepancy, lower is better. Pretrained AnyCalib 27.05 pixels, small pilot 15.03 pixels, existing reference 14.31 pixels.">
+          <div class="bar-row"><span>Pretrained AnyCalib</span><div class="bar-track"><div class="bar-fill" style="--value:100%"></div></div><b>27.05 px</b></div>
+          <div class="bar-row pilot"><span>Small pilot</span><div class="bar-track"><div class="bar-fill" style="--value:55.5638%"></div></div><b>15.03 px</b></div>
+          <div class="bar-row reference"><span>Existing reference</span><div class="bar-track"><div class="bar-fill" style="--value:52.902%"></div></div><b>14.31 px</b></div>
+        </div>
+        <p class="chart-caption">Image alignment check · lower is better</p>
+      </div>
+      <div class="methods">
+        <article class="method"><h3>GeoCalib</h3><p>No material alignment gain</p></article>
+        <article class="method"><h3>AnyCalib</h3><p>Starting point for adaptation</p></article>
+        <article class="method"><h3>FlowMap</h3><p>Relative cameras and depth,<br>but high processing cost</p></article>
+      </div>
+    </div>
+    <p class="outcome">Larger training worsened Dubrovnik alignment.</p>
+  </section>
 
 <section class="slide final-slide" data-title="Boat-only GPS experiment" aria-label="Boat-only GPS proof of concept">
-  <div class="exhibit-caption"><span>Figure 21. Boat GPS replay</span></div>
+  <div class="exhibit-caption"><span>Figure 22. Boat GPS replay</span></div>
   <div class="eyebrow">EXPERIMENT | 12:04–12:14</div><h2>Can the boats replace land references?</h2>
   <div class="final-content final-demo">
     <video data-media="boats-replay" poster="media/boats-replay.jpg" controls muted playsinline preload="none"></video>
@@ -341,7 +365,7 @@
 </section>
 
 <section class="slide final-slide" data-title="GPS timing" aria-label="Bursts in recorded boat GPS positions">
-  <div class="exhibit-caption"><span>Figure 22. GPS update intervals</span></div>
+  <div class="exhibit-caption"><span>Figure 23. GPS update intervals</span></div>
   <div class="eyebrow">DUBROVNIK TELEMETRY | NEAR 17:55</div><h2>Bursts in boat GPS made it harder to match boats to video frames</h2>
   <div class="final-content gps-grid">
     <figure class="gps-figure">
@@ -380,7 +404,7 @@
 </section>
 
 <section class="slide summary-slide" data-title="Executive summary" aria-label="Summary of the Dubrovnik work">
-  <div class="exhibit-caption"><span>Table 6. Dubrovnik results</span></div>
+  <div class="exhibit-caption"><span>Table 5. Dubrovnik results</span></div>
   <div class="eyebrow">EXECUTIVE SUMMARY</div><h2>We reconstructed Camera 1’s view in Dubrovnik</h2>
   <p class="summary-lead">We took a 30-second castle demo through nine minutes of race footage, estimating pan, tilt and zoom as the view moved from land to water.</p>
   <div class="summary-evidence">
@@ -398,7 +422,7 @@
   <div class="eyebrow">NEXT STEPS</div><h2>Test Miami, improve gap recovery and speed</h2>
   <div class="next-layout">
     <figure class="miami-skyline"><img src="media/miami-skyline.jpg" alt="High-rise buildings and distinct rooflines along the Miami waterfront">
-      <figcaption>Figure 23. Miami waterfront <a href="https://commons.wikimedia.org/wiki/File:Miami,_Florida,_Skyline_4.jpg" target="_blank" rel="noopener">Photo by Wilfredor · CC0</a></figcaption>
+      <figcaption>Figure 24. Miami waterfront <a href="https://commons.wikimedia.org/wiki/File:Miami,_Florida,_Skyline_4.jpg" target="_blank" rel="noopener">Photo by Wilfredor · CC0</a></figcaption>
     </figure>
     <div class="next-actions">
     <article><h3>Miami race</h3><p>Use the camera position and surveyed waterfront landmarks. Test whether visible rooflines help the tracker hold the camera pose longer.</p></article>
@@ -414,14 +438,14 @@
           <address class="team-contact" aria-label="Team contact information"><a href="mailto:aaarias@andrew.cmu.edu"><strong>Arturo Arias Aguilar</strong><span>aaarias@andrew.cmu.edu</span></a><a href="mailto:gauravpa@andrew.cmu.edu"><strong>Gaurav Pandey</strong><span>gauravpa@andrew.cmu.edu</span></a><a href="mailto:mbadamik@andrew.cmu.edu"><strong>Medha Badamikar</strong><span>mbadamik@andrew.cmu.edu</span></a><a href="mailto:sraghavs@andrew.cmu.edu"><strong>Raghav Sharma</strong><span>sraghavs@andrew.cmu.edu</span></a><a href="mailto:pbhuyan@andrew.cmu.edu"><strong>Raj Bhuyan</strong><span>pbhuyan@andrew.cmu.edu</span></a></address></div>
       </section>
 <section class="slide" data-title="Appendix · Hardware to software animation" aria-label="Hardware tracking and software replacement animation">
-  <div class="exhibit-caption"><span>Figure 24. Hardware calibration</span></div>
+  <div class="exhibit-caption"><span>Figure 25. Hardware calibration</span></div>
         <div class="eyebrow">THE PROBLEM</div><h2>From hardware readings to video estimates</h2>
         <canvas id="hardware-canvas" width="1152" height="400" aria-label="Animated venue calibration, head encoders, lens calibration and video-based camera estimation"></canvas>
         <div class="hardware-controls"><button id="hardware-play">Pause animation</button><button id="hardware-replay">Replay</button><input id="hardware-seek" type="range" min="0" max="28" step="0.1" value="0" aria-label="Hardware animation time"><span id="hardware-time">0 / 28 s</span></div>
       </section>
 
 <section class="slide" data-title="Appendix · How camera estimation works" aria-label="Camera projection and validation explanation">
-  <div class="exhibit-caption"><span>Figure 25. Camera projection</span></div>
+  <div class="exhibit-caption"><span>Figure 26. Camera projection</span></div>
         <div class="eyebrow">03 | SOLVE</div><h2>How 3D points reveal camera angles</h2>
         <canvas data-geometry="canvas" width="1152" height="400" aria-label="Animated 3D camera projection with pan tilt zoom and point matching"></canvas>
         <div class="animation-controls"><button data-geometry="play">Pause animation</button><button data-geometry="replay">Replay</button><a href="media/camera-geometry.mp4" target="_blank">Play MP4 ↗</a><button data-geometry="export">Export video</button><input data-geometry="seek" type="range" min="0" max="40" step="0.1" value="0" aria-label="Animation time"><span data-geometry="time">0 / 40 s</span></div>
@@ -437,7 +461,7 @@
     <p id="notes-copy"></p><div id="notes-details"></div><div id="notes-sources"></div>
   </aside>
   <dialog id="contents-modal"><h2>Slides</h2><div id="contents-list"></div><button id="close-contents">Close</button></dialog>
-  <script src="slide-notes.js?v=island-title"></script>
+  <script src="slide-notes.js?v=experiments-split"></script>
   <script src="app.js?v=manual-replay"></script>
   <script src="geometry.js?v=opening"></script>
   <script src="hardware-v2.js"></script>
@@ -447,7 +471,7 @@
   <script src="media/water.js"></script>
   <script src="media/region-water-evidence.js"></script>
   <script src="water-overlay.js"></script>
-  <script src="final.js?v=horizon"></script>
+  <script src="final.js?v=experiments-split"></script>
   <script src="media/midterm-camera-values.js"></script>
   <script src="midterm-demo.js"></script>
   <script src="media/race-camera-values.js?v=offline-recovery-2"></script>

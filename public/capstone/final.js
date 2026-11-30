@@ -78,3 +78,19 @@
     }
   });
 })();
+
+{
+  const video = document.getElementById('buoy-video');
+  const button = document.getElementById('toggle-video');
+  function updateLabel() {
+    button.textContent = video.paused ? 'Play example' : 'Pause example';
+    button.setAttribute('aria-label', button.textContent);
+  }
+  video.addEventListener('play', updateLabel);
+  video.addEventListener('pause', updateLabel);
+  button.onclick = () => {
+    if (video.paused) video.play().catch(updateLabel);
+    else video.pause();
+  };
+  updateLabel();
+}
