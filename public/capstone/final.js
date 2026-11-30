@@ -83,8 +83,8 @@
   const video = document.getElementById('buoy-video');
   const button = document.getElementById('toggle-video');
   function updateLabel() {
-    button.textContent = video.paused ? 'Play example' : 'Pause example';
-    button.setAttribute('aria-label', button.textContent);
+    button.classList.toggle('is-playing', !video.paused);
+    button.setAttribute('aria-label', video.paused ? 'Play video' : 'Pause video');
   }
   video.addEventListener('play', updateLabel);
   video.addEventListener('pause', updateLabel);
