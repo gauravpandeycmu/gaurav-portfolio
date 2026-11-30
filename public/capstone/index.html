@@ -6,7 +6,7 @@
   <title>Camera 1 · Capstone final</title>
   <link rel="stylesheet" href="style.css?v=notes-exclusions-7">
   <link rel="stylesheet" href="refinements.css?v=opening">
-  <link rel="stylesheet" href="final.css?v=research-list">
+  <link rel="stylesheet" href="final.css?v=agenda-summary">
 <style>
 #offline-tip{position:fixed;z-index:30;top:12px;left:50%;transform:translateX(-50%);display:flex;align-items:stretch;background:#124e50;color:white;border:2px solid white;border-radius:12px;box-shadow:0 3px 16px #152d353d;font:600 15px Arial,sans-serif;overflow:hidden}
 #offline-tip button{background:transparent;color:inherit;border:0;padding:7px 14px;cursor:pointer}#offline-tip button:focus-visible{outline:2px solid white;outline-offset:-4px}
@@ -47,10 +47,13 @@
 <section class="slide agenda-slide" data-title="Agenda" aria-label="Presentation agenda">
   <div class="eyebrow">FINAL PRESENTATION</div><h2>Agenda</h2>
   <ol class="agenda-items">
-    <li><span>Progress through midterm</span><small>Camera angles from castle landmarks</small></li>
-    <li><span>Tracking beyond the castle</span><small>Research, island features and open water</small></li>
-    <li><span>Race replay and experiments</span><small>Coverage, processing speed and buoy recovery</small></li>
-    <li><span>Recommendations and discussion</span><small>Setting up the next race in Miami</small></li>
+    <li><span>Problem and midterm recap</span><small>Tracking a fixed camera from castle landmarks</small></li>
+    <li><span>Research</span><small>Methods we used to track features and find the horizon</small></li>
+    <li><span>Follow the camera past the castle</span><small>Island tracking and the handoff to buoys</small></li>
+    <li><span>Results</span><small>Camera estimates and the Dubrovnik replay</small></li>
+    <li><span>Pre-calibration</span><small>Pre-race reference views and processing speed</small></li>
+    <li><span>Experiments</span><small>Buoy recovery, lens calibration and boat GPS</small></li>
+    <li><span>Next steps</span><small>Miami, gap recovery and live testing</small></li>
   </ol>
 </section>
 
@@ -63,7 +66,7 @@
 
 <section class="slide" data-title="How OpenCV tracks" aria-label="OpenCV feature matching explanation">
   <div class="exhibit-caption"><span>Figure 2. Feature matching</span></div>
-        <div class="eyebrow">01 | TRACK | INSIDE THE METHOD</div><h2>OpenCV follows texture on the land</h2>
+        <div class="eyebrow">TRACK</div><h2>OpenCV follows texture on the land</h2>
         <canvas id="matches-canvas" width="1152" height="400" aria-label="Animated real SIFT feature matches, magnified image patches, RANSAC check and predicted BXR point transfer"></canvas>
         <div class="hardware-controls"><button id="matches-play">Pause animation</button><button id="matches-replay">Replay</button><input id="matches-seek" type="range" min="0" max="24" step="0.1" value="0" aria-label="Feature matching animation time"><span id="matches-time">0 / 24 s</span></div>
       </section>
@@ -376,30 +379,32 @@
   </div>
 </section>
 
-<section class="slide summary-slide" data-title="Executive summary" aria-label="Executive summary and recommendation">
+<section class="slide summary-slide" data-title="Executive summary" aria-label="Summary of the Dubrovnik work">
   <div class="exhibit-caption"><span>Table 6. Dubrovnik results</span></div>
-  <div class="eyebrow">EXECUTIVE SUMMARY</div><h2>Take the Dubrovnik tracker to Miami for a pilot</h2>
-  <p class="summary-lead">In Dubrovnik, we estimated a fixed camera’s pan, tilt and zoom from race footage.</p>
+  <div class="eyebrow">EXECUTIVE SUMMARY</div><h2>We reconstructed Camera 1’s view in Dubrovnik</h2>
+  <p class="summary-lead">We took a 30-second castle demo through nine minutes of race footage, estimating pan, tilt and zoom as the view moved from land to water.</p>
   <div class="summary-evidence">
     <dl class="summary-metrics">
-      <div><dt>Dubrovnik replay</dt><dd>97.9%</dd><dd class="metric-detail">of frames had a camera estimate after offline recovery.</dd></div>
-      <div><dt>Processing speed</dt><dd>59.7 fps</dd><dd class="metric-detail">on the M4 with pre-race calibration and 25 fps footage.</dd></div>
+      <div><dt>Dubrovnik replay</dt><dd>97.9%</dd><dd class="metric-detail">of frames had a camera estimate after offline recovery, from the first estimate at 11:07 to 20:00.</dd></div>
+      <div><dt>Processing speed</dt><dd>59.7 fps</dd><dd class="metric-detail">on the M4 after pre-calibration and parallel processing, measured on a local 25 fps recording.</dd></div>
     </dl>
-    <figure class="miami-skyline"><img src="media/miami-skyline.jpg" alt="High-rise buildings and distinct rooflines along the Miami waterfront">
-      <figcaption>Figure 23. Miami waterfront <a href="https://commons.wikimedia.org/wiki/File:Miami,_Florida,_Skyline_4.jpg" target="_blank" rel="noopener">Photo by Wilfredor · CC0</a></figcaption>
-    </figure>
   </div>
-  <p class="summary-decision"><strong>Why Miami?</strong> Building corners and rooflines give the camera tracker fixed points to follow. If the skyline stays in view, we expect fewer gaps than in Dubrovnik’s open-water shots.</p>
+  <p class="summary-decision">We replayed the estimated camera motion in the digital twin and compared it side by side with the race footage.</p>
 </section>
 
 <section class="slide section-divider" data-title="Next steps" aria-label="Next steps"><h2>Next steps</h2></section>
 
 <section class="slide final-slide" data-title="Miami, gap recovery, and speed" aria-label="Miami, gap recovery, and speed">
   <div class="eyebrow">NEXT STEPS</div><h2>Test Miami, improve gap recovery and speed</h2>
-  <div class="final-content paper-grid next-grid animate-flow">
-    <article><h3>Miami race</h3><p>Set up the existing tracker with Miami’s camera position and landmark coordinates. Test coverage and accuracy on its race footage.</p></article>
+  <div class="next-layout">
+    <figure class="miami-skyline"><img src="media/miami-skyline.jpg" alt="High-rise buildings and distinct rooflines along the Miami waterfront">
+      <figcaption>Figure 23. Miami waterfront <a href="https://commons.wikimedia.org/wiki/File:Miami,_Florida,_Skyline_4.jpg" target="_blank" rel="noopener">Photo by Wilfredor · CC0</a></figcaption>
+    </figure>
+    <div class="next-actions">
+    <article><h3>Miami race</h3><p>Use the camera position and surveyed waterfront landmarks. Test whether visible rooflines help the tracker hold the camera pose longer.</p></article>
     <article><h3>5-second buffer</h3><p>Test whether frames on both sides of a GPS gap recover more poses than forward prediction alone.</p></article>
     <article><h3>Better calibration</h3><p>Add checked views across zoom levels. Measure coverage and delay on a live feed.</p></article>
+    </div>
   </div>
 </section>
 
@@ -432,7 +437,7 @@
     <p id="notes-copy"></p><div id="notes-details"></div><div id="notes-sources"></div>
   </aside>
   <dialog id="contents-modal"><h2>Slides</h2><div id="contents-list"></div><button id="close-contents">Close</button></dialog>
-  <script src="slide-notes.js?v=tracking-order"></script>
+  <script src="slide-notes.js?v=agenda-summary"></script>
   <script src="app.js?v=manual-replay"></script>
   <script src="geometry.js?v=opening"></script>
   <script src="hardware-v2.js"></script>
