@@ -133,6 +133,9 @@ body.presenting:after{content:'F or Esc to exit presentation mode';position:fixe
 .team-portrait img[src*="medha"]{object-position:center 65%}
 .team-portrait img[src*="arturo"]{transform:scale(1.5);transform-origin:50% 20%}
 .team-advisor{position:absolute;left:850px;right:64px;top:120px;bottom:90px;border-left:1px solid #cbd9d7;text-align:center;padding-left:42px}
+.heinz-credit{position:absolute;right:64px;bottom:73px;display:flex;align-items:center;gap:12px;color:var(--ink);line-height:1}
+.heinz-credit strong{color:#a6192e;font-size:17px;letter-spacing:.05em}
+.heinz-credit span{border-left:1px solid #a6192e;padding-left:12px;font-size:17px}
 .team-advisor h2{position:static;font-size:48px;margin:0;line-height:1.2}
 .team-advisor figure{margin:95px 0 0}.team-advisor .team-portrait,.team-advisor img{width:190px;height:215px;border-radius:12px}
 .team-advisor img{object-fit:cover;object-position:center 24%}.team-advisor figcaption{font-size:24px;margin-top:18px;line-height:1.2}

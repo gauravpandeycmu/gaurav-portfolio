@@ -59,7 +59,9 @@
 .lk-content .paper-link,.consultation-grid article p a{font-size:inherit}
 .consultation-grid article{padding:19px 22px;min-height:142px}
 .consultation-grid article p{font-size:21px;margin:7px 0 0}
-.consultation-grid .consultation-affiliation{grid-column:1/-1;margin:0;color:var(--muted);font-size:21px}
+.consultation-affiliation{margin:5px 0 0;color:var(--ink);font-size:21px;line-height:1.3}
+.consultation-heading{font-size:40px}
+.consultation-grid{position:static;margin-top:21px}
 .final-demo video{width:1152px;height:379px;object-fit:contain;border-radius:11px}
 .final-demo p{margin:12px 0;color:var(--muted);font-size:20px}
 .region-grid{display:grid;grid-template-columns:744px 1fr;gap:36px;align-items:center}
@@ -134,7 +136,6 @@
 .gps-axis-label{padding-left:82px;text-align:center;font-size:16px;color:#b7cbce}
 .gps-summary strong{font-size:49px;line-height:1.05;letter-spacing:-1.8px;color:var(--teal)}
 .gps-summary p{margin:10px 0 0}
-.gps-summary .muted{font-size:20px;margin-top:28px}
 .active .gps-burst{animation:enter-step .7s .3s ease-out both}
 @media(prefers-reduced-motion:reduce){.speed-chart i::after{transform:scaleX(1)}}
 
@@ -202,7 +203,8 @@
 .experiment-detail .movie video ,.experiment-detail .movie img{display:block;width:100%;height:100%;object-fit:contain}
 .experiment-detail .print-only{display:none!important}
 .experiment-detail .media-controls{display:flex;align-items:center;justify-content:space-between;margin-top:14px;color:var(--muted);font-size:17px}
-.experiment-detail .media-controls button{background:transparent;border:0;border-bottom:1px solid var(--line);color:var(--teal);padding:2px 0 5px;font-size:17px}
+.experiment-detail .media-controls button{min-width:153px;padding:9px 15px;border:1px solid var(--teal);border-radius:8px;background:#126b67;color:#fff;font-size:17px;font-weight:600}
+.experiment-detail .media-controls button:hover{background:#0d5754}
 .experiment-detail .hero{padding-top:22px}
 .experiment-detail .hero-number{color:var(--teal);font-size:111px;line-height:1;letter-spacing:-5.5px;font-weight:550;font-variant-numeric:tabular-nums}
 .experiment-detail .hero-caption{font-size:29px;line-height:1.25;margin-top:13px;max-width:345px}

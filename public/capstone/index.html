@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Camera 1 · Capstone final</title>
   <link rel="stylesheet" href="style.css?v=notes-exclusions-7">
-  <link rel="stylesheet" href="refinements.css?v=opening">
-  <link rel="stylesheet" href="final.css?v=experiments-split">
+  <link rel="stylesheet" href="refinements.css?v=heinz-credit">
+  <link rel="stylesheet" href="final.css?v=consultation-highlights">
 <style>
 #offline-tip{position:fixed;z-index:30;top:12px;left:50%;transform:translateX(-50%);display:flex;align-items:stretch;background:#124e50;color:white;border:2px solid white;border-radius:12px;box-shadow:0 3px 16px #152d353d;font:600 15px Arial,sans-serif;overflow:hidden}
 #offline-tip button{background:transparent;color:inherit;border:0;padding:7px 14px;cursor:pointer}#offline-tip button:focus-visible{outline:2px solid white;outline-offset:-4px}
@@ -25,7 +25,7 @@
         <img class="intro-art" src="media/intro-boat-white.png" alt="Concept illustration of a racing hydrofoil, coastal fort and camera viewing rays">
         <div class="eyebrow">THE GOAL</div>
         <h1>Software-based<br>camera tracking</h1>
-        <p class="lead intro-lead">Estimate camera direction and zoom from video to keep broadcast graphics aligned.</p>
+        <p class="lead intro-lead">Estimating camera direction and zoom for live broadcast graphics.</p>
         <time class="presentation-date" datetime="2026-12-01">December 1, 2026</time>
       </section>
 
@@ -42,24 +42,25 @@
           <h2>Advisor</h2>
           <figure><div class="team-portrait"><img src="media/team/stacy-rosenberg.jpg" alt="Stacy Rosenberg"></div><figcaption>Stacy Rosenberg</figcaption></figure>
         </aside>
+        <p class="heinz-credit"><strong>CMU</strong><span>Heinz College</span></p>
       </section>
 
 <section class="slide agenda-slide" data-title="Agenda" aria-label="Presentation agenda">
   <div class="eyebrow">FINAL PRESENTATION</div><h2>Agenda</h2>
   <ol class="agenda-items">
     <li><span>Problem and midterm recap</span><small>Tracking a fixed camera from castle landmarks</small></li>
-    <li><span>Literature Review</span><small>Methods we used to track features and find the horizon</small></li>
-    <li><span>Follow the camera past the castle</span><small>Island tracking and the handoff to buoys</small></li>
+    <li><span>Literature Review</span><small>Feature matching, optical flow, and horizon detection</small></li>
+    <li><span>Follow the camera past the castle</span><small>Castle tracking, island tracking, and the handoff to buoys</small></li>
     <li><span>Results</span><small>Camera estimates and the Dubrovnik replay</small></li>
     <li><span>Pre-calibration</span><small>Pre-race reference views and processing speed</small></li>
-    <li><span>Experiments</span><small>Buoy recovery, lens calibration and boat GPS</small></li>
-    <li><span>Next steps</span><small>Miami, gap recovery and live testing</small></li>
+    <li><span>Experiments</span><small>Buoy recovery, lens calibration, and boat GPS</small></li>
+    <li><span>Future Work</span><small>Miami, gap recovery, and live testing</small></li>
   </ol>
 </section>
 
 <section class="slide" data-title="Why camera state matters" aria-label="Broadcast augmented reality use case">
   <div class="exhibit-caption"><span>Figure 1. Broadcast graphics</span></div>
-        <div class="eyebrow">THE PROBLEM | CAMERA TRACKING</div><h2>Track the camera without dedicated hardware</h2>
+        <div class="eyebrow">THE PROBLEM</div><h2>Track the camera without dedicated hardware</h2>
         <div class="stage-media broadcast"><video data-media="broadcast-ar" poster="media/broadcast-ar.jpg" controls muted playsinline preload="metadata"></video></div>
         <div class="stage-copy"><h3>Broadcast AR in action</h3><p>Graphics stay anchored to the scene as the camera pans and zooms.</p><div class="copy-rule"></div><p class="secondary">Our test uses one fixed rooftop camera.</p></div>
       </section>
@@ -80,7 +81,7 @@
 
 <section class="slide final-slide" data-title="Midterm camera demo" aria-label="Midterm camera demo with estimated values">
   <div class="exhibit-caption"><span>Figure 4. Castle tracking comparison</span><span>Table 1. Castle camera estimates</span></div>
-  <div class="eyebrow">MIDTERM RECAP</div><h2>We tracked the castle for 30 seconds</h2>
+  <div class="eyebrow">MIDTERM RECAP</div><h2>The project team tracked the castle for 30 seconds</h2>
   <div class="final-content midterm-camera-demo">
     <div class="midterm-compare-labels"><span>Fixed camera estimate</span><span>Estimate updated each frame</span></div>
     <video id="midterm-camera-video" data-media="midterm-camera-demo" poster="media/midterm-camera-demo.jpg" controls muted playsinline preload="none" aria-label="Midterm comparison of fixed and updated castle landmark projections"></video>
@@ -99,7 +100,7 @@
 <section class="slide section-divider" data-title="Literature Review" aria-label="Literature Review"><h2>Literature Review</h2></section>
 
 <section class="slide final-slide" data-title="Literature review" aria-label="Literature review">
-  <div class="eyebrow">LITERATURE REVIEW</div><h2>What we use to find and track references</h2>
+  <div class="eyebrow">LITERATURE REVIEW</div><h2>Research the team used to find and track references</h2>
   <ul class="research-list" role="list">
     <li><h3>Match landmarks<small>SIFT</small></h3><p class="apa-reference">Lowe, D. G. (2004). <a href="https://doi.org/10.1023/B:VISI.0000029664.99615.94">Distinctive image features from scale-invariant keypoints</a>. <em>International Journal of Computer Vision, 60</em>(2), 91–110.</p></li>
     <li><h3>Filter matches<small>RANSAC</small></h3><p class="apa-reference">Fischler, M. A., &amp; Bolles, R. C. (1981). <a href="https://doi.org/10.1145/358669.358692">Random sample consensus: A paradigm for model fitting with applications to image analysis and automated cartography</a>. <em>Communications of the ACM, 24</em>(6), 381–395.</p></li>
@@ -110,7 +111,7 @@
 
 <section class="slide final-slide" data-title="BroadTrack" aria-label="BroadTrack and the Dubrovnik approach">
   <div class="exhibit-caption"><span>Figure 5. Lokrum recovery</span></div>
-  <div class="eyebrow">LITERATURE REVIEW | BROADTRACK</div><h2>How we applied the same tracking ideas</h2>
+  <div class="eyebrow">LITERATURE REVIEW | BROADTRACK</div><h2>How BroadTrack informed the team’s tracking approach</h2>
   <div class="final-content broadtrack-application">
     <figure>
       <img src="media/broadtrack-lokrum.jpg" alt="Camera 1 footage at 11:43, with the edge of Lokrum and a distant island visible">
@@ -153,10 +154,10 @@
   </div>
 </section>
 
-<section class="slide final-slide" data-title="Research consultation" aria-label="Research consultation with Saswat Subhajyoti Mallick">
-  <div class="eyebrow">RESEARCH CONSULTATION</div><h2>Saswat Subhajyoti Mallick</h2>
+<section class="slide final-slide" data-title="Research consultation" aria-label="Highlights from the conversation with Saswat Subhajyoti Mallick">
+  <div class="eyebrow">RESEARCH CONSULTATION</div><h2 class="consultation-heading">Highlights from the conversation with<br>Saswat Subhajyoti Mallick</h2>
+  <p class="consultation-affiliation">Researcher, Robotics Institute, Carnegie Mellon University</p>
   <div class="final-content paper-grid consultation-grid animate-flow">
-    <p class="consultation-affiliation">PhD student, Robotics Institute, Carnegie Mellon University</p>
     <article><h3>Recover lost boat tracks</h3><p>Test <a href="https://github.com/16lemoing/dot">Dense Optical Tracking</a> with projected boat positions.</p></article>
     <article><h3>Try a shorter buffer</h3><p>Test <strong>8 frames (320 ms)</strong> of look-ahead.</p></article>
     <article><h3>Level the horizon</h3><p>Use the sea–sky line to check camera leveling.</p></article>
@@ -317,7 +318,7 @@
           <video id="buoy-video" muted loop playsinline data-media="buoy-continuity" preload="none" poster="media/buoy-continuity.jpg" src="media/buoy-continuity.mp4" aria-label="Actual before and after buoy tracking example"></video>
           <img class="print-only" src="media/buoy-continuity.jpg" alt="Recorded buoy tracking comparison">
         </figure>
-        <div class="media-controls"><span>Recorded tracking comparison</span><button id="toggle-video" aria-label="Pause the buoy example">Pause example</button></div>
+        <div class="media-controls"><span>Recorded tracking comparison</span><button type="button" id="toggle-video" aria-controls="buoy-video">Play example</button></div>
       </div>
       <div class="hero">
         <div class="hero-number">80.3%</div>
@@ -398,28 +399,27 @@
     <div class="gps-summary">
       <strong>5 updates</strong>
       <p>in about <b>20 ms</b> per boat after the gap.</p>
-      <p class="muted">The log leaves gaps in boat motion, making it harder to align GPS positions with video frames.</p>
     </div>
   </div>
 </section>
 
-<section class="slide summary-slide" data-title="Executive summary" aria-label="Summary of the Dubrovnik work">
+<section class="slide summary-slide" data-title="Project results summary" aria-label="Summary of the Dubrovnik work">
   <div class="exhibit-caption"><span>Table 5. Dubrovnik results</span></div>
-  <div class="eyebrow">EXECUTIVE SUMMARY</div><h2>We reconstructed Camera 1’s view in Dubrovnik</h2>
-  <p class="summary-lead">We took a 30-second castle demo through nine minutes of race footage, estimating pan, tilt and zoom as the view moved from land to water.</p>
+  <div class="eyebrow">PROJECT SUMMARY</div><h2>Camera 1 reconstruction in Dubrovnik</h2>
+  <p class="summary-lead">The project grew from a 30-second castle demo to nine minutes of race footage, estimating pan, tilt, and zoom as the view moved from land to water.</p>
   <div class="summary-evidence">
     <dl class="summary-metrics">
       <div><dt>Dubrovnik replay</dt><dd>97.9%</dd><dd class="metric-detail">of frames had a camera estimate after offline recovery, from the first estimate at 11:07 to 20:00.</dd></div>
       <div><dt>Processing speed</dt><dd>59.7 fps</dd><dd class="metric-detail">on the M4 after pre-calibration and parallel processing, measured on a local 25 fps recording.</dd></div>
     </dl>
   </div>
-  <p class="summary-decision">We replayed the estimated camera motion in the digital twin and compared it side by side with the race footage.</p>
+  <p class="summary-decision">The digital twin replays the estimated camera motion alongside the original race footage.</p>
 </section>
 
-<section class="slide section-divider" data-title="Next steps" aria-label="Next steps"><h2>Next steps</h2></section>
+<section class="slide section-divider" data-title="Future Work" aria-label="Future Work"><h2>Future Work</h2></section>
 
 <section class="slide final-slide" data-title="Miami, gap recovery, and speed" aria-label="Miami, gap recovery, and speed">
-  <div class="eyebrow">NEXT STEPS</div><h2>Test Miami, improve gap recovery and speed</h2>
+  <div class="eyebrow">FUTURE WORK</div><h2>Test Miami, improve gap recovery and speed</h2>
   <div class="next-layout">
     <figure class="miami-skyline"><img src="media/miami-skyline.jpg" alt="High-rise buildings and distinct rooflines along the Miami waterfront">
       <figcaption>Figure 24. Miami waterfront <a href="https://commons.wikimedia.org/wiki/File:Miami,_Florida,_Skyline_4.jpg" target="_blank" rel="noopener">Photo by Wilfredor · CC0</a></figcaption>
@@ -461,12 +461,12 @@
     <p id="notes-copy"></p><div id="notes-details"></div><div id="notes-sources"></div>
   </aside>
   <dialog id="contents-modal"><h2>Slides</h2><div id="contents-list"></div><button id="close-contents">Close</button></dialog>
-  <script src="slide-notes.js?v=experiments-split"></script>
-  <script src="app.js?v=manual-replay"></script>
+  <script src="slide-notes.js?v=consultation-highlights"></script>
+  <script src="app.js?v=video-button"></script>
   <script src="geometry.js?v=opening"></script>
   <script src="hardware-v2.js"></script>
   <script src="media/match-animation.js"></script>
-  <script src="matches.js?v=local-evidence"></script>
+  <script src="matches.js?v=step-punctuation"></script>
   <script src="closing.js"></script>
   <script src="media/water.js"></script>
   <script src="media/region-water-evidence.js"></script>

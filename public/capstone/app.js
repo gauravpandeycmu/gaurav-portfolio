@@ -74,6 +74,7 @@ document.getElementById('fullscreen').onclick=fullscreen;
 document.addEventListener('keydown',e=>{
   if(document.querySelector('dialog[open]'))return;
   if(['INPUT','VIDEO','IFRAME'].includes(document.activeElement.tagName))return;
+  if(e.key===' ' && e.target.id==='toggle-video')return;
   if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();show(active+1);}
   if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();show(active-1);}
   if(e.key==='Home')show(0);if(e.key==='End')show(slides.length-1);
