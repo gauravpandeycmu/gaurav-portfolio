@@ -28,8 +28,13 @@
 .chapter-labels{display:flex;gap:18px;margin-top:38px}
 .section-divider{display:grid;place-items:center;padding:0;background:radial-gradient(ellipse at 52% 105%,#dfeceb,transparent 63%),#f8f5f0}
 .section-divider h2{margin:0;color:var(--teal);font-size:104px;line-height:1;letter-spacing:-.065em}
-.research-grid article{min-height:148px}
-.research-grid h3{color:var(--teal);font-size:27px}
+.research-list{margin:25px 0 0;padding:0;list-style:none}
+.research-list li{position:relative;display:grid;grid-template-columns:285px 1fr;gap:28px;align-items:center;padding:18px 0 18px 24px}
+.research-list li+li{border-top:1px solid var(--line)}
+.research-list li::before{content:"";position:absolute;left:0;top:27px;width:7px;height:7px;border-radius:50%;background:var(--teal)}
+.research-list h3{font-size:24px;line-height:1.15}
+.research-list h3 small{display:block;margin-top:4px;font-size:17px;font-weight:500;color:var(--teal)}
+.research-list .apa-reference{margin:0;font-size:18px;line-height:1.35;color:var(--muted)}
 .final-content .apa-reference{margin:9px 0 0;color:var(--muted);font-size:17px;line-height:1.45}
 .apa-reference a,.paper-grid article .apa-reference a{color:var(--teal);font-size:inherit;font-weight:600;text-underline-offset:3px}
 .broadtrack-application{display:grid;grid-template-columns:650px 1fr;gap:35px;align-items:start}

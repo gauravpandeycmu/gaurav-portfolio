@@ -6,7 +6,7 @@
   <title>Camera 1 · Capstone final</title>
   <link rel="stylesheet" href="style.css?v=notes-exclusions-7">
   <link rel="stylesheet" href="refinements.css?v=opening">
-  <link rel="stylesheet" href="final.css?v=gps-layout">
+  <link rel="stylesheet" href="final.css?v=research-list">
 <style>
 #offline-tip{position:fixed;z-index:30;top:12px;left:50%;transform:translateX(-50%);display:flex;align-items:stretch;background:#124e50;color:white;border:2px solid white;border-radius:12px;box-shadow:0 3px 16px #152d353d;font:600 15px Arial,sans-serif;overflow:hidden}
 #offline-tip button{background:transparent;color:inherit;border:0;padding:7px 14px;cursor:pointer}#offline-tip button:focus-visible{outline:2px solid white;outline-offset:-4px}
@@ -97,12 +97,12 @@
 
 <section class="slide final-slide" data-title="Literature review" aria-label="Literature review">
   <div class="eyebrow">LITERATURE REVIEW</div><h2>What we use to find and track references</h2>
-  <div class="final-content paper-grid research-grid animate-flow">
-    <article><h3>Match landmarks · SIFT</h3><p class="apa-reference">Lowe, D. G. (2004). <a href="https://doi.org/10.1023/B:VISI.0000029664.99615.94">Distinctive image features from scale-invariant keypoints</a>. <em>International Journal of Computer Vision, 60</em>(2), 91–110.</p></article>
-    <article><h3>Filter matches · RANSAC</h3><p class="apa-reference">Fischler, M. A., &amp; Bolles, R. C. (1981). <a href="https://doi.org/10.1145/358669.358692">Random sample consensus: A paradigm for model fitting with applications to image analysis and automated cartography</a>. <em>Communications of the ACM, 24</em>(6), 381–395.</p></article>
-    <article><h3>Follow features · Lucas–Kanade</h3><p class="apa-reference">Lucas, B. D., &amp; Kanade, T. (1981). <a href="https://ijcai.org/proceedings/1981/127">An iterative image registration technique with an application to stereo vision</a>. In <em>Proceedings of the 7th International Joint Conference on Artificial Intelligence</em> (pp. 674–679).</p></article>
-    <article><h3>Find the horizon · Hough transform</h3><p class="apa-reference">Duda, R. O., &amp; Hart, P. E. (1972). <a href="https://doi.org/10.1145/361237.361242">Use of the Hough transformation to detect lines and curves in pictures</a>. <em>Communications of the ACM, 15</em>(1), 11–15.</p></article>
-  </div>
+  <ul class="research-list" role="list">
+    <li><h3>Match landmarks<small>SIFT</small></h3><p class="apa-reference">Lowe, D. G. (2004). <a href="https://doi.org/10.1023/B:VISI.0000029664.99615.94">Distinctive image features from scale-invariant keypoints</a>. <em>International Journal of Computer Vision, 60</em>(2), 91–110.</p></li>
+    <li><h3>Filter matches<small>RANSAC</small></h3><p class="apa-reference">Fischler, M. A., &amp; Bolles, R. C. (1981). <a href="https://doi.org/10.1145/358669.358692">Random sample consensus: A paradigm for model fitting with applications to image analysis and automated cartography</a>. <em>Communications of the ACM, 24</em>(6), 381–395.</p></li>
+    <li><h3>Follow features<small>Lucas–Kanade</small></h3><p class="apa-reference">Lucas, B. D., &amp; Kanade, T. (1981). <a href="https://ijcai.org/proceedings/1981/127">An iterative image registration technique with an application to stereo vision</a>. In <em>Proceedings of the 7th International Joint Conference on Artificial Intelligence</em> (pp. 674–679).</p></li>
+    <li><h3>Find the horizon<small>Hough transform</small></h3><p class="apa-reference">Duda, R. O., &amp; Hart, P. E. (1972). <a href="https://doi.org/10.1145/361237.361242">Use of the Hough transformation to detect lines and curves in pictures</a>. <em>Communications of the ACM, 15</em>(1), 11–15.</p></li>
+  </ul>
 </section>
 
 <section class="slide final-slide" data-title="BroadTrack" aria-label="BroadTrack and the Dubrovnik approach">
