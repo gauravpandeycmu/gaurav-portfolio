@@ -306,58 +306,8 @@
 
 <section class="slide section-divider" data-title="Experiments" aria-label="Experiments"><h2>Experiments</h2></section>
 
-<section class="slide experiment-detail" data-title="Buoy improvements" aria-label="Buoy tracking improvement">
-    <div class="exhibit-caption"><span>Figure 20. Buoy tracking comparison</span></div>
-    <div class="eyebrow">EXPERIMENTS / BUOY TRACKING</div>
-    <h2>Fewer interruptions in buoy tracks</h2>
-    <p class="subtitle">We added recovery and continuity checks.</p>
-    <div class="buoy-layout">
-      <div>
-        <div class="compare-headings"><span>Before</span><span>With continuity</span></div>
-        <figure class="movie" aria-label="Recorded comparison of the previous recovery stage and buoy continuity">
-          <video id="buoy-video" muted loop playsinline data-media="buoy-continuity" preload="none" poster="media/buoy-continuity.jpg" src="media/buoy-continuity.mp4" aria-label="Actual before and after buoy tracking example"></video>
-          <img class="print-only" src="media/buoy-continuity.jpg" alt="Recorded buoy tracking comparison">
-        </figure>
-        <div class="media-controls"><span>Recorded tracking comparison</span><button type="button" id="toggle-video" class="play-toggle" aria-controls="buoy-video" aria-label="Play video"></button></div>
-      </div>
-      <div class="hero">
-        <div class="hero-number">80.3%</div>
-        <p class="hero-caption">fewer short<br>tracking gaps</p>
-        <div class="count-comparison" aria-label="Short gaps decreased from 142 to 28">
-          <div><strong>142</strong><span>Before</span></div>
-          <div><strong>28</strong><span>With continuity</span></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-<section class="slide experiment-detail" data-title="Calibration experiments" aria-label="GeoCalib AnyCalib FlowMap and InFlux adaptation">
-    <div class="exhibit-caption"><span>Figure 21. Calibration pilot</span></div>
-    <div class="eyebrow">EXPERIMENTS / CAMERA CALIBRATION</div>
-    <h2>Testing image-based calibration</h2>
-    <p class="subtitle">Three existing methods, plus an AnyCalib training pilot.</p>
-    <div class="calibration-layout">
-      <div>
-        <h3 class="pilot-label">AnyCalib + InFlux++ data</h3>
-        <div class="pilot-hero"><strong>44.4%</strong><span>less error in<br>the small pilot</span></div>
-        <div class="chart" role="img" aria-label="Median venue-check discrepancy, lower is better. Pretrained AnyCalib 27.05 pixels, small pilot 15.03 pixels, existing reference 14.31 pixels.">
-          <div class="bar-row"><span>Pretrained AnyCalib</span><div class="bar-track"><div class="bar-fill" style="--value:100%"></div></div><b>27.05 px</b></div>
-          <div class="bar-row pilot"><span>Small pilot</span><div class="bar-track"><div class="bar-fill" style="--value:55.5638%"></div></div><b>15.03 px</b></div>
-          <div class="bar-row reference"><span>Existing reference</span><div class="bar-track"><div class="bar-fill" style="--value:52.902%"></div></div><b>14.31 px</b></div>
-        </div>
-        <p class="chart-caption">Image alignment check · lower is better</p>
-      </div>
-      <div class="methods">
-        <article class="method"><h3>GeoCalib</h3><p>No material alignment gain</p></article>
-        <article class="method"><h3>AnyCalib</h3><p>Starting point for adaptation</p></article>
-        <article class="method"><h3>FlowMap</h3><p>Relative cameras and depth,<br>but high processing cost</p></article>
-      </div>
-    </div>
-    <p class="outcome">Larger training worsened Dubrovnik alignment.</p>
-  </section>
-
 <section class="slide final-slide" data-title="Boat-only GPS experiment" aria-label="Boat-only GPS proof of concept">
-  <div class="exhibit-caption"><span>Figure 22. Boat GPS replay</span></div>
+  <div class="exhibit-caption"><span>Figure 20. Boat GPS replay</span></div>
   <div class="eyebrow">EXPERIMENT | 12:04–12:14</div><h2>Can the boats replace land references?</h2>
   <div class="final-content final-demo">
     <video data-media="boats-replay" poster="media/boats-replay.jpg" controls muted playsinline preload="none"></video>
@@ -366,7 +316,7 @@
 </section>
 
 <section class="slide final-slide" data-title="GPS timing" aria-label="Bursts in recorded boat GPS positions">
-  <div class="exhibit-caption"><span>Figure 23. GPS update intervals</span></div>
+  <div class="exhibit-caption"><span>Figure 21. GPS update intervals</span></div>
   <div class="eyebrow">DUBROVNIK TELEMETRY | NEAR 17:55</div><h2>Bursts in boat GPS made it harder to match boats to video frames</h2>
   <div class="final-content gps-grid">
     <figure class="gps-figure">
@@ -402,6 +352,56 @@
     </div>
   </div>
 </section>
+
+<section class="slide experiment-detail" data-title="Buoy improvements" aria-label="Buoy tracking improvement">
+    <div class="exhibit-caption"><span>Figure 22. Buoy tracking comparison</span></div>
+    <div class="eyebrow">EXPERIMENTS / BUOY TRACKING</div>
+    <h2>Fewer interruptions in buoy tracks</h2>
+    <p class="subtitle">We added recovery and continuity checks.</p>
+    <div class="buoy-layout">
+      <div>
+        <div class="compare-headings"><span>Before</span><span>With continuity</span></div>
+        <figure class="movie" aria-label="Recorded comparison of the previous recovery stage and buoy continuity">
+          <video id="buoy-video" muted loop playsinline data-media="buoy-continuity" preload="none" poster="media/buoy-continuity.jpg" src="media/buoy-continuity.mp4" aria-label="Actual before and after buoy tracking example"></video>
+          <img class="print-only" src="media/buoy-continuity.jpg" alt="Recorded buoy tracking comparison">
+        </figure>
+        <div class="media-controls"><span>Recorded tracking comparison</span><button type="button" id="toggle-video" class="play-toggle" aria-controls="buoy-video" aria-label="Play video"></button></div>
+      </div>
+      <div class="hero">
+        <div class="hero-number">80.3%</div>
+        <p class="hero-caption">fewer short<br>tracking gaps</p>
+        <div class="count-comparison" aria-label="Short gaps decreased from 142 to 28">
+          <div><strong>142</strong><span>Before</span></div>
+          <div><strong>28</strong><span>With continuity</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<section class="slide experiment-detail" data-title="Calibration experiments" aria-label="GeoCalib AnyCalib FlowMap and InFlux adaptation">
+    <div class="exhibit-caption"><span>Figure 23. Calibration pilot</span></div>
+    <div class="eyebrow">EXPERIMENTS / CAMERA CALIBRATION</div>
+    <h2>Testing image-based calibration</h2>
+    <p class="subtitle">Three existing methods, plus an AnyCalib training pilot.</p>
+    <div class="calibration-layout">
+      <div>
+        <h3 class="pilot-label">AnyCalib + InFlux++ data</h3>
+        <div class="pilot-hero"><strong>44.4%</strong><span>less error in<br>the small pilot</span></div>
+        <div class="chart" role="img" aria-label="Median venue-check discrepancy, lower is better. Pretrained AnyCalib 27.05 pixels, small pilot 15.03 pixels, existing reference 14.31 pixels.">
+          <div class="bar-row"><span>Pretrained AnyCalib</span><div class="bar-track"><div class="bar-fill" style="--value:100%"></div></div><b>27.05 px</b></div>
+          <div class="bar-row pilot"><span>Small pilot</span><div class="bar-track"><div class="bar-fill" style="--value:55.5638%"></div></div><b>15.03 px</b></div>
+          <div class="bar-row reference"><span>Existing reference</span><div class="bar-track"><div class="bar-fill" style="--value:52.902%"></div></div><b>14.31 px</b></div>
+        </div>
+        <p class="chart-caption">Image alignment check · lower is better</p>
+      </div>
+      <div class="methods">
+        <article class="method"><h3>GeoCalib</h3><p>No material alignment gain</p></article>
+        <article class="method"><h3>AnyCalib</h3><p>Starting point for adaptation</p></article>
+        <article class="method"><h3>FlowMap</h3><p>Relative cameras and depth,<br>but high processing cost</p></article>
+      </div>
+    </div>
+    <p class="outcome">Larger training worsened Dubrovnik alignment.</p>
+  </section>
 
 <section class="slide summary-slide" data-title="Project results summary" aria-label="Summary of the Dubrovnik work">
   <div class="exhibit-caption"><span>Table 5. Dubrovnik results</span></div>
